@@ -8,7 +8,7 @@ LASTFM_USERNAME = os.getenv("LASTFM_USERNAME", "starbunmei")
 DISCORD_USER_ID = os.getenv("DISCORD_USER_ID", "631934296281841684")
 LASTFM_API_KEY = os.environ["LASTFM_API_KEY"]
 DISCORD_BOT_TOKEN = os.environ["DISCORD_BOT_TOKEN"]
-DISCORD_APP_ID = os.environ["DISCORD_APP_ID"]
+DISCORD_APP_ID = os.getenv("DISCORD_APP_ID", "1528913610007646248")
 
 LASTFM_API = "https://ws.audioscrobbler.com/2.0/"
 
@@ -37,6 +37,8 @@ def get_lastfm_data(client: httpx.Client):
     recent_plays = 0
     page = 1
     total_plays = profile["playcount"]
+    latest_scrobble = "Nothing scrobbled yet"
+    is_now_playing = False
 
     while True:
         recent = lastfm_request(
@@ -44,6 +46,13 @@ def get_lastfm_data(client: httpx.Client):
         )["recenttracks"]
         tracks = recent["track"]
         reached_cutoff = False
+
+        if page == 1 and tracks:
+            latest = tracks[0]
+            artist = latest.get("artist", {}).get("#text", "Unknown artist")
+            title = latest.get("name", "Unknown track")
+            latest_scrobble = f"{title} â€” {artist}"
+            is_now_playing = latest.get("@attr", {}).get("nowplaying") == "true"
 
         for track in tracks:
             # The currently playing track has no scrobble timestamp yet.
@@ -74,6 +83,8 @@ def get_lastfm_data(client: httpx.Client):
         "tracks": profile["track_count"],
         "albums": profile["album_count"],
         "artists": profile["artist_count"],
+        "latest_scrobble": latest_scrobble,
+        "listening_status": "Listening now" if is_now_playing else "Last scrobbled",
     }
 
 
@@ -95,6 +106,8 @@ def push_to_discord(client: httpx.Client, data):
         {"type": 1, "name": "tracks", "value": str(data["tracks"])},
         {"type": 1, "name": "albums", "value": str(data["albums"])},
         {"type": 1, "name": "artists", "value": str(data["artists"])},
+        {"type": 1, "name": "latest_scrobble", "value": data["latest_scrobble"]},
+        {"type": 1, "name": "listening_status", "value": data["listening_status"]},
     ]
 
     if data["profile_image"]:
