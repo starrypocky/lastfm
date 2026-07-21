@@ -51,7 +51,7 @@ def get_lastfm_data(client: httpx.Client):
             latest = tracks[0]
             artist = latest.get("artist", {}).get("#text", "Unknown artist")
             title = latest.get("name", "Unknown track")
-            latest_scrobble = f"{title} â€” {artist}"
+            latest_scrobble = f"{title} — {artist}"
             is_now_playing = latest.get("@attr", {}).get("nowplaying") == "true"
 
         for track in tracks:
