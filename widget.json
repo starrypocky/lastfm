@@ -1,0 +1,56 @@
+{
+    "redirect": "https://discord.com/oauth2/authorize?client_id=YOUR_DISCORD_APP_ID&response_type=token&scope=sdk.social_layer+openid",
+    "embed": {
+        "data": {
+            "dynamic": [
+                {
+                    "type": 3,
+                    "name": "profile_picture_url",
+                    "value": {
+                            "url": "https://example.com/mei-profile.png"
+                    }
+                },
+                {
+                    "type": 1,
+                    "name": "header_1",
+                    "value": "Mei"
+                },
+                {
+                    "type": 1,
+                    "name": "header_2",
+                    "value": "@starbunmei"
+                },
+                {
+                    "type": 1,
+                    "name": "scrobbles_all_time",
+                    "value": "12,345"
+                },
+                {
+                    "type": 2,
+                    "name": "loved_tracks",
+                    "value": 128
+                },
+                {
+                    "type": 1,
+                    "name": "scrobbles_recently",
+                    "value": "487"
+                },
+                {
+                    "type": 1,
+                    "name": "tracks",
+                    "value": "3,031"
+                },
+                {
+                    "type": 1,
+                    "name": "albums",
+                    "value": "932"
+                },
+                {
+                    "type": 1,
+                    "name": "artists",
+                    "value": "533"
+                }
+            ]
+        }
+    }
+}
