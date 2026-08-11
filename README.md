@@ -19,6 +19,9 @@ Based on
 - Account creation date and average daily scrobbles
 - Last.fm username, display name, and profile image
 
+  <img width="669" height="576" alt="image" src="https://github.com/user-attachments/assets/b142b7c9-f0da-40d8-ab71-32de24970cbb" />
+
+
 ## Configured accounts
 
 | Setting | Value |
