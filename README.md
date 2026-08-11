@@ -181,7 +181,7 @@ shown above the final `Process completed with exit code 1` line.
 ### The Discord URL contains `applications//`
 
 The application ID is empty. Add the `DISCORD_APP_ID` repository secret with
-the value `1528913610007646248`, or use the current `refresh.py`, which includes
+the value `xxxxxxxxxxxxxxxxxx`, or use the current `refresh.py`, which includes
 that ID as its default.
 
 ### A field is blank
