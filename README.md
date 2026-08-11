@@ -25,7 +25,7 @@ Based on
 | --- | --- |
 | Last.fm username | `starbunmei` |
 | Discord user ID | `631934296281841684` |
-| Discord application ID | `1528913610007646248` |
+| Discord application ID | `xxxxxxxxxxxxxxxxxx` |
 | Timezone used for dates | `Europe/Helsinki` |
 
 These values are set near the top of `refresh.py`. They may also be overridden
