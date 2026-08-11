@@ -118,7 +118,7 @@ Open **Repository → Settings → Secrets and variables → Actions** and creat
 | --- | --- | --- |
 | `LASTFM_API_KEY` | Yes | API key created at <https://www.last.fm/api/account/create> |
 | `DISCORD_BOT_TOKEN` | Yes | Bot token belonging to the Discord application |
-| `DISCORD_APP_ID` | Only for older workflow versions | Application ID `1528913610007646248` |
+| `DISCORD_APP_ID` | Only for older workflow versions | Application ID `xxxxxxxxxxxxxxxxxx` |
 
 Never add an API key, bot token, or other secret directly to a repository file.
 
