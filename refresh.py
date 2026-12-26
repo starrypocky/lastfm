@@ -160,7 +160,7 @@ def get_lastfm_data(client: httpx.Client):
     if latest_track is not None:
         artist = text_value(latest_track.get("artist"), "Unknown artist")
         title = text_value(latest_track.get("name"), "Unknown track")
-        latest_scrobble = f"{title} — {artist}"
+        latest_scrobble = f"{artist} - {title}"
         latest_scrobble_time = format_date(latest_stamp, include_time=True)
 
     now_playing = "Nothing playing ♥"

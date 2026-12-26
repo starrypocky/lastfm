@@ -88,7 +88,7 @@ must match the names below exactly.
 | `albums` | Text | `932` | Number of unique albums in the library |
 | `artists` | Text | `533` | Number of unique artists in the library |
 | `loved_tracks` | Number | `61` | Number of loved tracks |
-| `latest_scrobble` | Text | `Scared of the Dark — Em Beihold` | Latest completed scrobble, formatted as track and artist |
+| `latest_scrobble` | Text | `Em Beihold - Scared of the Dark` | Latest completed scrobble, formatted as artist and track |
 | `latest_scrobble_time` | Text | `21.July.2026 at 04:15` | Time of the latest completed scrobble in the configured timezone |
 | `listening_status` | Text | `Listening now` | `Listening now` while actively playing, otherwise `Last scrobbled` |
 | `now_playing` | Text | `Em Beihold - Scared of the Dark` | Current artist and track, or `Nothing playing ♥` |
@@ -102,9 +102,9 @@ must match the names below exactly.
 | `average_scrobbles_daily` | Text | `17.0 per day` | Total scrobbles divided by account age in days (minimum one day) |
 | `profile_picture_url` | Image | Last.fm avatar URL | Last.fm profile image, when the API provides one |
 
-`latest_scrobble` is formatted as `Track — Artist` by the current script. The
-all-time track and album fields are formatted as `Artist - Track/Album` to
-match the profile-card layout.
+`latest_scrobble` and `now_playing` are formatted as `Artist - Track` when a
+track is available. The all-time track and album fields are formatted as
+`Artist - Track/Album` to match the profile-card layout.
 
 The script exports 21 User Data fields (including the optional profile image).
 Only place the fields you want to display on the widget layout. Keep the
