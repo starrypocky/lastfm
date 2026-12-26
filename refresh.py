@@ -167,8 +167,9 @@ def get_lastfm_data(client: httpx.Client):
     now_playing_artist = "No artist"
     now_playing_album = "No album"
     if now_track is not None:
-        now_playing = text_value(now_track.get("name"), "Unknown track")
         now_playing_artist = text_value(now_track.get("artist"), "Unknown artist")
+        now_playing_title = text_value(now_track.get("name"), "Unknown track")
+        now_playing = f"{now_playing_artist} - {now_playing_title}"
         now_playing_album = text_value(now_track.get("album"), "No album")
 
     loved = lastfm_request(client, "user.getlovedtracks", limit=1)

@@ -91,7 +91,7 @@ must match the names below exactly.
 | `latest_scrobble` | Text | `Scared of the Dark — Em Beihold` | Latest completed scrobble, formatted as track and artist |
 | `latest_scrobble_time` | Text | `21.July.2026 at 04:15` | Time of the latest completed scrobble in the configured timezone |
 | `listening_status` | Text | `Listening now` | `Listening now` while actively playing, otherwise `Last scrobbled` |
-| `now_playing` | Text | `Scared of the Dark` | Current track, or `Nothing playing ♥` |
+| `now_playing` | Text | `Em Beihold - Scared of the Dark` | Current artist and track, or `Nothing playing ♥` |
 | `now_playing_artist` | Text | `Em Beihold` | Current artist, or `No artist` |
 | `now_playing_album` | Text | `Egg in the Backseat` | Current album, or `No album` |
 | `top_track_all_time` | Text | `Em Beihold - Scared of the Dark` | Most-scrobbled track overall |
