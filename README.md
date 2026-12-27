@@ -88,23 +88,23 @@ must match the names below exactly.
 | `albums` | Text | `932` | Number of unique albums in the library |
 | `artists` | Text | `533` | Number of unique artists in the library |
 | `loved_tracks` | Number | `61` | Number of loved tracks |
-| `latest_scrobble` | Text | `Em Beihold - Scared of the Dark` | Latest completed scrobble, formatted as artist and track |
+| `latest_scrobble` | Text | `Scared of the Dark - Em Beihold` | Latest completed scrobble, formatted as track and artist |
 | `latest_scrobble_time` | Text | `21.July.2026 at 04:15` | Time of the latest completed scrobble in the configured timezone |
 | `listening_status` | Text | `Listening now` | `Listening now` while actively playing, otherwise `Last scrobbled` |
-| `now_playing` | Text | `Em Beihold - Scared of the Dark` | Current artist and track, or `Nothing playing ♥` |
+| `now_playing` | Text | `Scared of the Dark - Em Beihold` | Current track and artist, or `Nothing playing ♥` |
 | `now_playing_artist` | Text | `Em Beihold` | Current artist, or `No artist` |
 | `now_playing_album` | Text | `Egg in the Backseat` | Current album, or `No album` |
-| `top_track_all_time` | Text | `Em Beihold - Scared of the Dark` | Most-scrobbled track overall |
-| `top_album_all_time` | Text | `Em Beihold - Egg in the Backseat` | Most-scrobbled album overall |
+| `top_track_all_time` | Text | `Scared of the Dark - Em Beihold` | Most-scrobbled track overall |
+| `top_album_all_time` | Text | `Egg in the Backseat - Em Beihold` | Most-scrobbled album overall |
 | `top_artist_all_time` | Text | `Em Beihold` | Most-scrobbled artist overall |
 | `member_since` | Text | `21.July.2026` | Date the Last.fm account was created |
 | `scrobbling_since` | Text | `scrobbling since 21 July 2026` | Ready-made account-age sentence |
 | `average_scrobbles_daily` | Text | `17.0 per day` | Total scrobbles divided by account age in days (minimum one day) |
 | `profile_picture_url` | Image | Last.fm avatar URL | Last.fm profile image, when the API provides one |
 
-`latest_scrobble` and `now_playing` are formatted as `Artist - Track` when a
+`latest_scrobble` and `now_playing` are formatted as `Track - Artist` when a
 track is available. The all-time track and album fields are formatted as
-`Artist - Track/Album` to match the profile-card layout.
+`Track/Album - Artist` to match the profile-card layout.
 
 The script exports 21 User Data fields (including the optional profile image).
 Only place the fields you want to display on the widget layout. Keep the

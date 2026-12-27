@@ -107,7 +107,7 @@ def format_chart_item(item, fallback):
     artist = text_value(item.get("artist"))
     if not name:
         return fallback
-    return f"{artist} - {name}" if artist else name
+    return f"{name} - {artist}" if artist else name
 
 
 def get_lastfm_data(client: httpx.Client):
@@ -160,7 +160,7 @@ def get_lastfm_data(client: httpx.Client):
     if latest_track is not None:
         artist = text_value(latest_track.get("artist"), "Unknown artist")
         title = text_value(latest_track.get("name"), "Unknown track")
-        latest_scrobble = f"{artist} - {title}"
+        latest_scrobble = f"{title} - {artist}"
         latest_scrobble_time = format_date(latest_stamp, include_time=True)
 
     now_playing = "Nothing playing ♥"
@@ -169,7 +169,7 @@ def get_lastfm_data(client: httpx.Client):
     if now_track is not None:
         now_playing_artist = text_value(now_track.get("artist"), "Unknown artist")
         now_playing_title = text_value(now_track.get("name"), "Unknown track")
-        now_playing = f"{now_playing_artist} - {now_playing_title}"
+        now_playing = f"{now_playing_title} - {now_playing_artist}"
         now_playing_album = text_value(now_track.get("album"), "No album")
 
     loved = lastfm_request(client, "user.getlovedtracks", limit=1)
