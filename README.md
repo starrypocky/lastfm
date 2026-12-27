@@ -22,10 +22,9 @@ Based on
 - Account creation date and average daily scrobbles
 - Last.fm username, display name, and profile image
 
-
 | Nothing playing | Song playing |
 |:------:|:-----:|
-| <img width="669" height="582" alt="Before" src="https://github.com/user-attachments/assets/c32d14b1-7383-4a4e-a31a-b76841d9bba9" /> | <img width="698" height="583" alt="image" src="https://github.com/user-attachments/assets/1bdc6349-662b-46c4-b650-cc41a9708a8a" /> |
+| <img width="669" height="582" alt="Before" src="https://github.com/user-attachments/assets/c32d14b1-7383-4a4e-a31a-b76841d9bba9" /> | <img width="692" height="577" alt="image" src="https://github.com/user-attachments/assets/ca6e15a0-6224-43de-9088-1290ab1238fe" />|
 
 ## Getting started
 
