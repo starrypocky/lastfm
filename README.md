@@ -25,7 +25,8 @@ Based on
 
 | Nothing playing | Song playing |
 |:------:|:-----:|
-| <img width="669" height="582" alt="Before" src="https://github.com/user-attachments/assets/c32d14b1-7383-4a4e-a31a-b76841d9bba9" /> | <img width="675" height="578" alt="After" src="https://github.com/user-attachments/assets/670dee52-b845-42ba-b1e5-266d0c0b472c" /> |
+| <img width="669" height="582" alt="Before" src="https://github.com/user-attachments/assets/c32d14b1-7383-4a4e-a31a-b76841d9bba9" /> | <img width="698" height="583" alt="image" src="https://github.com/user-attachments/assets/1bdc6349-662b-46c4-b650-cc41a9708a8a" />
+ |
 
 ## Getting started
 
