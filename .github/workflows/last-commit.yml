@@ -1,0 +1,130 @@
+name: Update Last Commit Badge
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: last-commit-badge
+  cancel-in-progress: true
+
+jobs:
+  update-badge:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Generate date badge
+        run: |
+          COMMIT_SHA=$(git log -1 --format=%H -- ':(exclude,icase)README.md' ':(exclude,icase)**/README.md' ':(exclude).github/**' ':(exclude).gitignore' ':(exclude).gitattributes' ':(exclude)LICENSE*')
+          if [ -z "$COMMIT_SHA" ]; then
+            echo "No matching commit found" >&2
+            exit 1
+          fi
+          COMMIT_DATE=$(git show -s --format=%cI "$COMMIT_SHA")
+          export COMMIT_SHA COMMIT_DATE
+
+          python3 <<'PY'
+          import os
+          import json
+          import re
+          from pathlib import Path
+
+          readme = Path("README.md")
+          source = readme.read_text(encoding="utf-8")
+          updated, count = re.subn(
+              r'(<a href="https://github\.com/starrypocky/lastfm/commit/)'
+              r'(?:main|[0-9a-f]{40})(?=">\s*<img src="https://raw\.githubusercontent\.com/starrypocky/lastfm/last-commit-badge/last-commit\.svg")',
+              lambda match: match[1] + os.environ["COMMIT_SHA"],
+              source,
+          )
+          if count != 1:
+              raise SystemExit("Expected one last commit badge in README.md")
+          if updated != source:
+              readme.write_text(updated, encoding="utf-8")
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+
+          date = datetime.fromisoformat(
+              os.environ["COMMIT_DATE"]
+          ).astimezone(ZoneInfo("Europe/Helsinki"))
+
+          day = date.day
+
+          if 11 <= day <= 13:
+              suffix = "th"
+          else:
+              suffix = {
+                  1: "st",
+                  2: "nd",
+                  3: "rd"
+              }.get(day % 10, "th")
+
+          formatted_date = f"{day}{suffix} {date:%b %Y}"
+
+          badge = {
+              "schemaVersion": 1,
+              "label": "Last commit",
+              "message": formatted_date,
+              "color": "f5a9c5",
+              "labelColor": "555555",
+              "style": "for-the-badge",
+              "namedLogo": "github",
+              "logoColor": "white"
+          }
+
+          with open("/tmp/last-commit.json", "w") as file:
+              json.dump(badge, file, indent=2)
+
+          svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="286" height="28" viewBox="0 0 286 28" role="img" aria-label="Last commit: {formatted_date}">
+            <title>Last commit: {formatted_date}</title>
+            <rect width="146" height="28" fill="#555555"/>
+            <rect x="146" width="140" height="28" fill="#f5a9c5"/>
+            <path transform="translate(9 6)" fill="white" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 018 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8Z"/>
+            <g font-family="Verdana, DejaVu Sans, sans-serif" font-size="10" letter-spacing="2" text-anchor="middle">
+              <text x="86" y="18" fill="white">LAST COMMIT</text>
+              <text x="216" y="18" fill="#333" font-weight="bold">{formatted_date.upper()}</text>
+            </g>
+          </svg>'''
+          with open("/tmp/last-commit.svg", "w") as file:
+              file.write(svg)
+          print(formatted_date)
+          PY
+
+      - name: Publish badge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Link badge to the latest file change"
+            git push origin HEAD:refs/heads/main
+          fi
+
+          if git ls-remote --exit-code --heads origin last-commit-badge; then
+            git fetch origin last-commit-badge
+            git switch -C last-commit-badge FETCH_HEAD
+          else
+            git switch --orphan last-commit-badge
+          fi
+
+          cp /tmp/last-commit.json last-commit.json
+
+          cp /tmp/last-commit.svg last-commit.svg
+          git add last-commit.json last-commit.svg
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update last commit badge"
+            git push origin HEAD:refs/heads/last-commit-badge
+          fi
