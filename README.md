@@ -1,5 +1,11 @@
 # Last.fm Discord Widget
 
+<p align="center">
+  <a href="https://github.com/starrypocky/lastfm/commit/7e6ee8553fcd0f91023fe521685d12d73dbdae87">
+    <img src="https://raw.githubusercontent.com/starrypocky/lastfm/last-commit-badge/last-commit.svg" alt="Last commit">
+  </a>
+</p>
+
 Display your Last.fm listening activity and statistics in a Discord profile
 widget. The Python updater retrieves your Last.fm data and sends it to your
 Discord application using GitHub Actions. On Windows, Task Scheduler can trigger
